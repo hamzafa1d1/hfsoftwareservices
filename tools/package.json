@@ -3,11 +3,11 @@
   "private": true,
   "description": "Build step for the 3D scene only. The site itself stays static.",
   "scripts": {
-    "build:scene": "rm -rf ../assets/js && NODE_PATH=./node_modules esbuild ../src/main.js ../src/scene.js --bundle --splitting --minify --format=esm --target=es2020 --outdir=../assets/js --entry-names=[name] --chunk-names=chunks/[name]-[hash] --legal-comments=none"
+    "build:scene": "rm -rf ../assets/js && NODE_PATH=./node_modules esbuild ../src/main.js --define:process.env.NODE_ENV=\\\"production\\\" --define:__VUE_OPTIONS_API__=false --define:__VUE_PROD_DEVTOOLS__=false --define:__VUE_PROD_HYDRATION_MISMATCH_DETAILS__=false --bundle --splitting --minify --format=esm --target=es2020 --outdir=../assets/js --chunk-names=chunks/[name]-[hash]"
   },
   "devDependencies": {
-    "esbuild": "0.25.10",
-    "gsap": "3.15.0",
-    "three": "0.187.0"
+    "esbuild": "^0.25.10",
+    "three": "0.187.0",
+    "vue": "3.5"
   }
 }

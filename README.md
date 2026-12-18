@@ -1,29 +1,18 @@
 # HF Software Services
 
-A static, accessible portfolio for Hamza Faidi. The site is plain HTML/CSS with a tiny script for the footer year; all content and navigation work without JavaScript.
+[Hamza Faidi’s engineering portfolio](https://www.hfsoftwareservices.com/)
 
-[Visit the portfolio](https://www.hfsoftwareservices.com/)
+The public page and the contact-free Upwork variant ship as static HTML. Vue 3 runs the interactive computer, Tunis clock and email copy control. The project disclosures use native HTML and all content remains readable without JavaScript. Three.js loads separately and renders on demand. The workstation poster stays visible without WebGL.
 
-Professional portfolio and contact site. Case studies summarize commercial work; this repository contains the website, not the source code of employer systems.
+## Local development
 
-## Preview
+From the repository root, run `python3 -m http.server 5173 --bind 127.0.0.1` and open http://127.0.0.1:5173/.
 
-```sh
-python3 -m http.server 5173
-```
+- Edit the content in `index.html` and layout in `styles.css`. Keep commercial case studies anonymous and distinguish staging measurements from production results.
+- Edit Vue interactions in `src/main.js`, geometry in `src/model.js` and rendering in `src/scene.js`. Run `npm ci --prefix tools` once, then `npm run build:scene --prefix tools` after changes. Include the generated `assets/js/` files in the change.
+- In the viewer, drag horizontally or use left/right arrows to rotate. Tap the computer or press Enter to cycle pixel art. The center label resets the angle.
+- Wrap direct contact and external portfolio links in the existing public markers. Run `python3 scripts/build-upwork.py` after changing HTML and include `upwork/index.html`. Never edit the generated page directly.
 
-Open `http://localhost:5173`. The live domain is `https://www.hfsoftwareservices.com/`.
+## Checks and deployment
 
-## Content and evidence
-
-Public copy follows the private `hamza-career-skills` evidence library. Employer names appear only in the chronology strip. Client case studies are anonymized, and the legacy performance case distinguishes the shipped SQL indexes from an application change that was rolled back. The 100+ card count is scoped to one monitored rollout. Claims added from the Jun–Oct 2026 work summary are CC17–CC28 (source P1). The page design and its rationale live in `design/storybook/` (storybook, implementation plan, design system). Motion (GSAP) lives in `src/main.js` and the 3D scene (Three.js) in `src/scene.js`. Both are bundled into `assets/js/`: `main.js` loads first, and `scene.js` is fetched once the page is idle. After editing either, run `cd tools && npm ci && npm run build:scene`. The site itself still has no build step. Design rules: `design/storybook/DESIGN.md`. Update claims from the evidence library before publishing new results.
-
-`/upwork/` is a generated, noindex variant without direct contact links. Regenerate it after changing `index.html`:
-
-```sh
-python3 scripts/build-upwork.py
-```
-
-## Deployment
-
-Vercel’s GitHub integration deploys `main` to production and pull requests to preview. `.github/workflows/deploy.yml` validates the static pages and generated Upwork variant without a deployment secret. `vercel.json` supplies security headers. The site has no framework build step.
+Run `python3 scripts/check-site.py` and test both routes at desktop and phone widths. Vercel deploys the checked-in files from main and creates pull request previews. The GitHub workflow validates both pages and checks that the Upwork variant is current.

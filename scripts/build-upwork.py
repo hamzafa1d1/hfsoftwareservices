@@ -7,10 +7,7 @@ root = Path(__file__).resolve().parents[1]
 source = (root / "index.html").read_text()
 source = re.sub(r"<!--@public-->.*?<!--/@public-->", "", source, flags=re.S)
 source = re.sub(r"<!--@upwork\s*(.*?)\s*@upwork-->", r"\1", source, flags=re.S)
-source = re.sub(r'<a class="inline-link".*?</a>', "", source, flags=re.S)
-source = re.sub(r'<div class="contact-social">.*?</div>', "", source, flags=re.S)
 source = re.sub(r',"sameAs":\[.*?\]', "", source)
-source = source.replace(" · LinkedIn recommendation, September 2026", " · Public recommendation, September 2026")
 source = "\n".join(line.rstrip() for line in source.splitlines()) + "\n"
 old_title = "<title>Hamza Faidi — software engineer · .NET, React & AI-assisted delivery</title>"
 assert old_title in source
