@@ -6,12 +6,12 @@
   <meta name="theme-color" content="#183bd4">
   <title>Hamza Faidi — software engineering portfolio</title>
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Explore Hamza Faidi’s software engineering work in payments, SaaS and developer tools. Based in Tunis, Tunisia.">
+  <meta name="description" content="Explore Hamza Faidi’s work on automated card renewals, employee skills, production monitoring and developer tools.">
   <link rel="canonical" href="https://www.hfsoftwareservices.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="HF Software Services">
   <meta property="og:title" content="Hamza Faidi — Software Engineer">
-  <meta property="og:description" content="Explore Hamza Faidi’s software engineering work in payments, SaaS and developer tools. Based in Tunis, Tunisia.">
+  <meta property="og:description" content="Explore Hamza Faidi’s work on automated card renewals, employee skills, production monitoring and developer tools.">
   <meta property="og:url" content="https://www.hfsoftwareservices.com/">
   <meta property="og:image" content="https://www.hfsoftwareservices.com/og.png">
   <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
   <link rel="icon" href="/icon.svg">
   <link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=cobalt1">
+  <link rel="stylesheet" href="/styles.css?v=cards1">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfilePage","@id":"https://www.hfsoftwareservices.com/","url":"https://www.hfsoftwareservices.com/","name":"Hamza Faidi — Software Engineer","mainEntity":{"@id":"https://www.hfsoftwareservices.com/#hamza"}},{"@type":"Person","name":"Hamza Faidi","url":"https://www.hfsoftwareservices.com/","jobTitle":"Software Engineer","homeLocation":{"@type":"Place","name":"Tunis, Tunisia"},"knowsAbout":[".NET","React","SQL Server","AWS","AI-assisted software delivery"],"@id":"https://www.hfsoftwareservices.com/#hamza","image":"https://www.hfsoftwareservices.com/assets/img/portrait-2026-11-800.webp"},{"@type":"ProfessionalService","name":"HF Software Services","url":"https://www.hfsoftwareservices.com/","founder":{"@id":"https://www.hfsoftwareservices.com/#hamza"},"areaServed":"Worldwide","serviceType":"Software engineering","@id":"https://www.hfsoftwareservices.com/#business","address":{"@type":"PostalAddress","addressLocality":"Tunis","addressCountry":"TN"}}]}</script>
 </head>
 <body id="top">
@@ -39,9 +39,9 @@
       <div class="intro">
         <h1>Hamza<br> Faidi</h1>
         <p class="role">Software engineer</p>
-        <p class="bio">I build payment systems and SaaS products with .NET, React and SQL Server.</p>
+        <p class="bio">I build payment workflows and HR software, from the screens people use to the jobs running in the background.</p>
       </div>
-      <div id="computer"><img src="/assets/poster.webp" alt="A retro computer with a smiling green pixel face"></div>
+      <div id="cards"><img src="/assets/poster.webp" alt="Two example business cards with different expiry dates"></div>
     </section>
     <div class="status">
       <div class="links">
@@ -53,29 +53,52 @@
     <section id="work">
 
       <h2>Selected work</h2>
-      <details open>
-        <summary><small>01</small>Virtual card renewals<em>Payments</em></summary>
-        <div><p>Corporate cards were approaching expiry. I designed and led an automated renewal flow that schedules replacements through banking APIs. In one monitored rollout, more than 100 virtual cards renewed before expiry.</p><b>.NET · Azure · Banking APIs</b></div>
+      <details id="renewal" open>
+        <summary><small>01</small>Virtual card renewal<em>Payments</em></summary>
+        <div>
+          <p>When a virtual card expires, recurring payments can stop with it. I designed and led an automated renewal workflow that identified cards approaching expiry and requested replacements through a banking API.</p>
+          <p>I monitored the rollout as more than 100 virtual cards renewed before their expiry dates.</p>
+          <b>GraphQL · Azure Queue Storage · Logic Apps</b>
+        </div>
       </details>
       <details>
-        <summary><small>02</small>A 217-second request<em>Performance</em></summary>
-        <div><p>Managers saw blank screens when saving reviews. I traced four overlapping causes across 8,512 requests. On staging, new indexes cut logical reads for one query from 7,845 to as few as 4. The indexes shipped. A separate application change was rolled back.</p><b>SQL Server · ASP.NET · IIS</b></div>
+        <summary><small>02</small>Employee skills profiles<em>HR software</em></summary>
+        <div>
+          <p>I built the workflow employees use to add skills from a catalog, move them between current and development lists, and remove them. I owned the feature from planning through the React interface, API, database writes and mobile testing.</p>
+          <p>Adding a skill required two writes. I made them succeed or fail together, then forced a failure between them to verify that no partial record remained. I also made repeated requests safe to retry.</p>
+          <b>React · Fastify · PostgreSQL</b>
+        </div>
       </details>
       <details>
-        <summary><small>03</small>One-on-one meetings<em>SaaS</em></summary>
-        <div><p>I built shared agendas, private notes and action items that turn into tasks. The tricky part was privacy. HR needed to know whether meetings happened while keeping the conversation between the two participants.</p><b>Microsoft 365 · Google Calendar</b></div>
+        <summary><small>03</small>Receipt rules for corporate cards<em>Payments</em></summary>
+        <div>
+          <p>Support staff used to suspend cards by hand when employees missed receipt deadlines. I built a policy editor so finance administrators could set their own rules. The API and background jobs applied those rules and retried failed suspension requests.</p>
+          <p>The workflow supported more than 1,000 corporate users.</p>
+          <b>Angular · ASP.NET Core · Azure</b>
+        </div>
       </details>
       <details>
-        <summary><small>04</small>System Design Coach<em>Education</em></summary>
-        <div><p>I built a study tool for engineers preparing for system design interviews. Pick a chapter, try the questions and see the reasoning behind each answer.</p></div>
+        <summary><small>04</small>Production health monitor<em>Operations</em></summary>
+        <div>
+          <p>Customers were often the first to report an incident. I designed and shipped a read-only monitor that checks 16 signals every 15 minutes, applies thresholds for each environment and sends a short report to Slack.</p>
+          <b>PowerShell · Slack</b>
+        </div>
+      </details>
+      <details>
+        <summary><small>05</small>Review gates for AI coding tools<em>Developer tools</em></summary>
+        <div>
+          <p>A team had piloted a way to plan, build and review changes with coding agents. Copying the instructions into another repository left the checks behind.</p>
+          <p>I turned that pilot into a kit teams can install with one command. I added checks that protect the approved plan and require review evidence in CI, then wrote tests for those checks across tools.</p>
+          <b>Git hooks · CI · Automated testing</b>
+        </div>
       </details>
     </section>
     <section id="about">
       <img loading="lazy" src="/assets/img/portrait-2026-11-800.webp" alt="Hamza Faidi">
       <div>
       <h2>About me</h2>
-      <p>I’m a software engineer based in Tunis, Tunisia. I work across the stack, from SQL Server and .NET APIs to the React screens people use every day.</p>
-      <p>I’ve worked at Expensya and ClearCompany. I’ve also taught C++ at SUP’COM. My System Design Coach project gives engineers a way to practice concepts one question at a time.</p></div>
+      <p>I’m a software engineer based in Tunis, Tunisia. I work across the stack with .NET, React, Angular, SQL Server and PostgreSQL.</p>
+      <p>I’ve worked at Expensya and ClearCompany. I’ve also taught C++ at SUP’COM.</p></div>
     </section>
     <section id="contact">
 
@@ -85,6 +108,6 @@
     </section>
   </main>
   <footer>© Hamza Faidi · HF Software Services <a href="#top">Back to top ↑</a></footer>
-  <script type="module" src="/assets/js/main.js?v=cobalt1"></script>
+  <script type="module" src="/assets/js/main.js?v=cards1"></script>
 </body>
 </html>

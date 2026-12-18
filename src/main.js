@@ -1,40 +1,36 @@
 import { createApp, h, ref, onMounted } from 'vue'
 
 const degrees = Math.PI / 180
-const initial = -29
-const palette = ['#c1ff46','#87efba','#80caff','#ff9bd0']
 createApp({
   setup() {
     const canvas = ref(null)
     const ready = ref(false)
-    let scene, start, angle = initial, color = 0, timer
+    const renewed = ref(false)
+    let scene, start, angle = 0
     function turn(next) {
-      angle = next
+      angle = Math.max(-45,Math.min(45,next))
       scene.rotate(angle * degrees)
     }
-    function change() {
-      color = (color + 1) % palette.length
-      scene.color(palette[color],color)
-      if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-        clearTimeout(timer)
-        scene.wink(true)
-        timer = setTimeout(()=>scene.wink(false),250)
-      }
+    function toggle(){
+      renewed.value = !renewed.value
+      turn(0)
+      scene.show(renewed.value,!matchMedia('(prefers-reduced-motion: reduce)').matches)
     }
     onMounted(async()=>{
       try {
         scene = (await import('./scene.js')).mount(canvas.value)
-        turn(initial)
+        scene.show(false)
+        turn(0)
         ready.value = true
       } catch(error) {
-        console.warn('Showing the static workstation',error)
+        console.warn('Showing the static card illustration',error)
       }
     })
     return ()=>[
-      !ready.value && h('img',{src:'/assets/poster.webp',alt:'A retro computer with a smiling orange pixel face'}),
+      !ready.value && h('img',{src:'/assets/poster.webp',alt:'Two example business cards with different expiry dates'}),
       h('canvas',{
         ref:canvas, class:{ready:ready.value}, tabindex:ready.value?0:-1,
-        role:'button','aria-label':'Rotate computer with arrow keys. Click or press Enter to change pixel art.',
+        role:'button','aria-label':'Drag or use arrow keys to tilt the cards. Press Enter to run or reset the renewal demo.',
         onPointerdown(e){
           if (!e.isPrimary) return
           canvas.value.setPointerCapture(e.pointerId)
@@ -45,26 +41,28 @@ createApp({
         },
         onPointerup(e){
           if(!start || !e.isPrimary) return
-          if(Math.hypot(e.clientX-start.x,e.clientY-start.y)<5) change()
+          if(Math.hypot(e.clientX-start.x,e.clientY-start.y)<5) toggle()
           start=null
         },
         onPointercancel(){start=null},
         onKeydown(e){
           if(e.key==='ArrowLeft') turn(angle-15)
           else if(e.key==='ArrowRight') turn(angle+15)
-          else if(e.key==='Enter'||e.key===' ') change()
+          else if(e.key==='Enter'||e.key===' ') toggle()
           else return
           e.preventDefault()
         }
       }),
       ready.value && h('div',{class:'controls'},[
-        h('button',{'aria-label':'Rotate left',onClick:()=>turn(angle-20)},'←'),
-        h('button',{title:'Reset angle','aria-label':'Reset angle',onClick:()=>turn(initial)},'Drag to spin / Tap screen'),
-        h('button',{'aria-label':'Rotate right',onClick:()=>turn(angle+20)},'→')
+        h('div',[
+          h('a',{href:'#renewal',onClick:()=>{document.querySelector('#renewal').open=true}},'Card renewal demo'),
+          h('output',{'aria-live':'polite'},renewed.value?'Renewed · 01/30':'Expiring · 01/27')
+        ]),
+        h('button',{onClick:toggle},renewed.value?'Reset demo':'Renew card')
       ])
     ]
   }
-}).mount('#computer')
+}).mount('#cards')
 
 const clock = new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Tunis',hour:'2-digit',minute:'2-digit'})
 createApp({

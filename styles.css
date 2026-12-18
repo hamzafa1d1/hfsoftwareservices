@@ -36,13 +36,16 @@ h1{font-size:clamp(102px,min(13.9vw,21.5vh),224px);margin-left:-.025em}
 h1:after{content:"";display:inline-block;width:.46em;height:.115em;background:var(--lime);margin-left:.065em}
 .role{font-size:clamp(24px,2.1vw,34px);font-weight:650;letter-spacing:-.03em;margin:30px 0 5px}
 .bio{max-width:21em;font-size:clamp(17px,1.38vw,21px);color:#e2e8ff;font-weight:400}
-#computer{position:relative;aspect-ratio:6.7/5.5;width:104%;margin-left:-2%}
-#computer img,canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#cards{position:relative;aspect-ratio:6.7/5.5;width:104%;margin-left:-2%}
+#cards img,canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 canvas{visibility:hidden;touch-action:pan-y}
 canvas.ready{visibility:visible;cursor:grab}
 canvas:active{cursor:grabbing}
-.controls{position:absolute;bottom:-3%;left:50%;transform:translateX(-50%);gap:8px;color:#e7ecff;font:12px var(--mono);white-space:nowrap}
-.controls button:not(:nth-child(2)){width:40px;height:40px;font:22px Arial}
+.controls{position:absolute;bottom:-4%;left:50%;transform:translateX(-50%);gap:28px;color:white;white-space:nowrap}
+.controls a{font-size:16px}
+.controls output{font:13px var(--mono);color:#e4edff}
+.controls button{padding:12px 16px;background:var(--lime);color:var(--ink);font-weight:650}
+.controls button:hover{background:white}
 .status,footer{min-height:86px;font-size:16px}
 .links{gap:28px}
 .links svg{width:20px;height:20px}
@@ -60,7 +63,7 @@ summary::-webkit-details-marker{display:none}
 summary:after{content:"+";justify-self:end;font-weight:400}
 details[open] summary:after{content:"−"}
 small,em{color:#424f6b;font:14px var(--mono)}
-details div{max-width:660px;margin:0 8% 40px}
+details>div{max-width:660px;margin:0 8% 40px}
 details p,#about p,#contact p{font-size:clamp(18px,1.5vw,24px);line-height:1.45;letter-spacing:-.015em;font-weight:400}
 details p{margin-bottom:20px}
 #about{display:grid;grid-template-columns:35% 1fr;gap:10%;align-items:center;padding-top:0}
@@ -86,13 +89,15 @@ footer{border-top:1px solid #ffffff66}
   .location,em{display:none}
   nav{gap:20px;font-size:15px}
   nav a{gap:4px}
-  .hero{display:flex;flex-direction:column;align-items:start;justify-content:center;padding:32px 0 48px;min-height:calc(100svh - 142px)}
+  .hero{display:flex;flex-direction:column;align-items:start;justify-content:center;padding:32px 0 78px;min-height:calc(100svh - 142px)}
   h1{font-size:17.6vw;white-space:nowrap}
   h1 br{display:none}
   .role{margin:18px 0 4px;font-size:22px}
   .bio{font-size:16px;max-width:25em}
-  #computer{width:min(100%,460px);margin:24px auto 0}
-  .controls{font-size:11px;bottom:-12%;gap:4px}
+  #cards{width:min(100%,460px);margin:24px auto 0}
+  .controls{bottom:-17%;gap:16px}
+  .controls button,.controls a{font-size:14px}
+  .controls output{font-size:11px}
   .links{gap:14px}
   .links a{font-size:0;gap:0;padding:8px 0}
   .links a:only-child{font-size:13px}
@@ -100,9 +105,10 @@ footer{border-top:1px solid #ffffff66}
   #about{display:flex;flex-direction:column;gap:32px;align-items:start}
   #about img{width:65%}
   summary{grid-template-columns:10% 1fr auto;line-height:1.15}
-  details div{margin-inline:0}
+  details>div{margin-inline:0}
   #copy{font-size:14px}
   footer{gap:15px}
   footer a{white-space:nowrap}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
+@media(max-width:370px){.controls{bottom:-21%}.controls button{padding:10px}}

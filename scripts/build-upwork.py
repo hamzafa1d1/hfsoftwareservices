@@ -9,7 +9,7 @@ source = re.sub(r"<!--@public-->.*?<!--/@public-->", "", source, flags=re.S)
 source = re.sub(r"<!--@upwork\s*(.*?)\s*@upwork-->", r"\1", source, flags=re.S)
 source = re.sub(r',"sameAs":\[.*?\]', "", source)
 source = "\n".join(line.rstrip() for line in source.splitlines()) + "\n"
-old_title = "<title>Hamza Faidi — software engineer · .NET, React & AI-assisted delivery</title>"
+old_title = "<title>Hamza Faidi — software engineer · payments and HR software</title>"
 assert old_title in source
 source = source.replace(old_title, "<title>Hamza Faidi — software engineering portfolio</title>\n  <meta name=\"robots\" content=\"noindex, nofollow\">")
 assert "mailto:" not in source
